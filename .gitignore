@@ -1,0 +1,15 @@
+# Private working folder — NEVER published.
+Claude/
+
+# Build artifacts — releases are published through GitHub Releases and CurseForge.
+*.zip
+
+# OS and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.swp
+*~
+.vscode/
+.idea/
