@@ -7,9 +7,12 @@ local addonName, ns = ...
 ns.DATA = {
     continentMapID = 2405,   -- carte parent, ou s'affiche le portail rotatif
     currencyID     = 3405,   -- Decoration de terrain
-    -- Libelle de la monnaie par langue d'addon (repli sur le nom API du jeu).
-    currencyName   = { enUS = "Field Accolade", frFR = "Décoration de terrain" },
+    -- Le libelle de la monnaie est une chaine traduisible : cle CURRENCY_NAME
+    -- dans lang\<code>.lua. Un traducteur n'a pas a ouvrir ce fichier.
     zones = {
+        -- `name` n'est qu'un REPLI : le nom reellement utilise vient de
+        -- l'API (voir ns:ZoneName plus bas), qui le renvoie deja dans la
+        -- langue du client.
         [2600] = { key = "naigtal", name = "Naigtal" },
         [2599] = { key = "val",     name = "Val" },
     },
@@ -32,6 +35,20 @@ ns.DATA = {
 }
 
 ns.debug = false  -- mettre a true pour logguer les POI continent non matches
+
+-- Nom d'une zone suivie, dans la langue du CLIENT.
+-- Le jeu renvoie deja les noms de carte traduits, et c'est le seul nom qui
+-- puisse correspondre au nom du POI continent renvoye par ce meme client.
+-- Comparer contre une chaine en dur ne marche que sur un client anglais ou
+-- francais : sur un client allemand, coreen ou russe, plus aucune zone n'est
+-- detectee et l'addon n'affiche plus rien.
+-- La chaine de ns.DATA.zones ne sert donc que de repli si l'API se tait.
+function ns:ZoneName(mapID)
+    if not mapID then return "?" end
+    local info = C_Map.GetMapInfo and C_Map.GetMapInfo(mapID)
+    local z = ns.DATA.zones[mapID]
+    return (info and info.name) or (z and z.name) or "?"
+end
 
 -- Version (lue depuis le .toc) pour la fenetre de bienvenue / changelog
 ns.VERSION = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(addonName, "Version"))
@@ -105,7 +122,6 @@ end
 ns:On("PLAYER_ENTERING_WORLD", function() ns:RequestRefresh() end)
 ns:On("ZONE_CHANGED_NEW_AREA", function() ns:RequestRefresh() end)
 
-ns:On("PLAYER_LOGIN", function()
-    NalWatchDB = NalWatchDB or {}
-    ns:ApplyLocale(ns:ResolveLocale(NalWatchDB.locale))  -- langue sauvegardee / auto
-end)
+-- La langue est resolue plus tot, sur ADDON_LOADED (voir Core\Locale.lua) :
+-- a ce moment-la tous les fichiers du .toc sont executes, donc toutes les
+-- langues installees sont enregistrees, et les SavedVariables sont lues.

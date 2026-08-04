@@ -186,7 +186,7 @@ local function buildEntries()
 
     -- Zone active (+ bascule en timer vivant)
     head(ICON.zone, L.ZONE_ACTIVE)
-    row(zone and zone.name or L.NONE, "", nil,
+    row(zone and ns:ZoneName(s.activeMapID) or L.NONE, "", nil,
         s.flipExpiry and { expiry = s.flipExpiry, prefix = L.FLIP .. " " } or nil)
 
     -- Quetes et expeditions (liste unique, avec marqueur si donnees en cache)
@@ -222,8 +222,12 @@ local function buildEntries()
     local canToggle = c and not c.accountWide
     local expanded = NalWatchDB and NalWatchDB.currencyExpanded
     local indicator = canToggle and clr(C.muted, expanded and "[-]" or "[+]") or nil
-    local curName = (ns.DATA.currencyName and ns.DATA.currencyName[ns.activeLocale])
-        or (c and c.name) or L.CURRENCY
+    -- Nom de la monnaie : la traduction d'abord (elle suit la langue de
+    -- l'addon, pas celle du client), puis le nom renvoye par l'API, puis le
+    -- libelle generique.
+    -- rawget et pas L.CURRENCY_NAME : le metatable de ns.L renvoie le nom de
+    -- la cle sur un manque, donc un `or` classique ne se replierait jamais.
+    local curName = rawget(L, "CURRENCY_NAME") or (c and c.name) or L.CURRENCY
     head((c and c.icon) or ICON.coin, curName,
         canToggle and function()
             NalWatchDB.currencyExpanded = not NalWatchDB.currencyExpanded
@@ -360,7 +364,7 @@ if broker then
         local zone = s.activeMapID and ns.DATA.zones[s.activeMapID]
         GameTooltip:AddLine(clr(C.title, "NalWatch"))
         GameTooltip:AddLine(
-            (zone and zone.name or L.TT_NO_ZONE)
+            (zone and ns:ZoneName(s.activeMapID) or L.TT_NO_ZONE)
             .. (s.flipSeconds and (" - " .. L.FLIP .. " " .. fmt(s.flipSeconds)) or ""), 1, 1, 1)
         GameTooltip:AddLine(L.TT_CLICK, .6, .6, .6)
         GameTooltip:AddLine(L.TT_RIGHT, .6, .6, .6)
@@ -377,7 +381,8 @@ local function refresh()
     if broker then
         local s = ns.state
         local zone = s.activeMapID and ns.DATA.zones[s.activeMapID]
-        broker.text = string.format("%s . %s", zone and zone.name or "-", fmt(s.flipSeconds))
+        broker.text = string.format("%s . %s",
+            zone and ns:ZoneName(s.activeMapID) or "-", fmt(s.flipSeconds))
     end
     if panel:IsShown() then render() end
 end

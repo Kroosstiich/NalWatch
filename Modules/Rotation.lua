@@ -14,8 +14,14 @@ function Rotation:Resolve()
     local data, state = ns.DATA, ns.state
     state.activeMapID, state.flipSeconds, state.flipExpiry = nil, nil, nil
 
+    -- Deux entrees par zone : le nom renvoye par l'API (traduit dans la langue
+    -- du client, donc le seul qui puisse matcher le POI) et la chaine en dur
+    -- de ns.DATA.zones en repli, au cas ou l'API ne reponde pas encore.
     local nameToMap = {}
-    for mapID, z in pairs(data.zones) do nameToMap[z.name] = mapID end
+    for mapID, z in pairs(data.zones) do
+        nameToMap[ns:ZoneName(mapID)] = mapID
+        if z.name then nameToMap[z.name] = mapID end
+    end
 
     -- 1) POI du continent
     local pois = C_AreaPoiInfo.GetAreaPOIForMap(data.continentMapID) or {}

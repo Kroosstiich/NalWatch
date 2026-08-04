@@ -36,14 +36,6 @@ LibDBIcon-1.0  (Libs/LibDBIcon-1.0/)
              https://www.wowace.com/projects/libdbicon-1-0
   License  : see upstream; distributed unmodified
 
-LibQTip-1.0  (Libs/LibQTip-1.0/)
---------------------------------
-  Upstream : https://www.wowace.com/projects/libqtip-1-0
-  License  : see upstream; distributed unmodified
-  NOTE     : currently bundled but not loaded by NalWatch.toc and not
-             referenced by any file. Kept for now; remove the folder if it
-             is not planned for use.
-
 
 If you are the author of any library listed here and want the attribution
 corrected, or the library removed, please open an issue on the repository.

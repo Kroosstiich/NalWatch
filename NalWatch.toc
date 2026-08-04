@@ -3,7 +3,7 @@
 ## Notes: Tracks the rotating Void worlds (Naigtal/Val): expeditions, rares, currency, achievements.
 ## Notes-frFR: Suivi des mondes Void rotatifs (Naigtal/Val) : expeditions, rares, monnaie, hauts faits.
 ## Author: Kroosstii
-## Version: 1.1.0
+## Version: 1.2.0
 ## IconTexture: Interface\Icons\Spell_Arcane_Arcane04
 ## SavedVariables: NalWatchDB
 
@@ -14,18 +14,24 @@ Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
 Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 
 # --- Coeur ---
-Core.lua
+# Core.lua d'abord : les modules lisent ns.DATA des leur chargement.
+Core\Core.lua
+Core\Locale.lua
 
-# --- Localisation ---
-Locale.lua
-Locales\enUS.lua
-Locales\frFR.lua
+# --- Traductions ---
+# enUS DOIT rester en premier : c'est le repli de toutes les autres langues.
+# Ajouter une langue = deposer le fichier dans lang\ et ajouter sa ligne ici.
+# Aucune autre modification n'est necessaire. Voir lang\README.md.
+lang\enUS.lua
+lang\frFR.lua
 
 # --- Modules ---
-Rotation.lua
-Collectors.lua
-Currency.lua
-Achievements.lua
-Display.lua
-Options.lua
-Welcome.lua
+Modules\Rotation.lua
+Modules\Collectors.lua
+Modules\Currency.lua
+Modules\Achievements.lua
+
+# --- Interface ---
+UI\Display.lua
+UI\Options.lua
+UI\Welcome.lua

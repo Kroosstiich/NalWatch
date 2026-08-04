@@ -22,7 +22,27 @@ then restart the game client.
 - `/nalwatch`
 - `/nw`
 
-Both open the addon. Run `/nw` in game for the full list of sub-commands.
+Both open the options. Run `/nw help` in game for the full list of sub-commands.
+
+## Translations
+
+NalWatch ships in English and French, and any missing key falls back to English
+automatically — a partial translation can never break the addon.
+
+Adding a language is one file to drop into [lang/](lang/) plus one line in the
+`.toc`; no code to touch. The step-by-step guide is in
+[lang/README.md](lang/README.md). Contributions are credited in-game, in the
+options panel.
+
+## Layout
+
+```
+Core/      addon core, shared state, event bus, localization engine
+Modules/   zone rotation, quest & rare collectors, currency, achievements
+UI/        summary panel, options panel, welcome window
+lang/      translations (one file per language) + translator guide
+Libs/      bundled third-party libraries
+```
 
 ## License
 
