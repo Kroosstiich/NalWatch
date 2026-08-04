@@ -31,8 +31,11 @@ automatically — a partial translation can never break the addon.
 
 Adding a language is one file to drop into [lang/](lang/) plus one line in the
 `.toc`; no code to touch. The step-by-step guide is in
-[lang/README.md](lang/README.md). Contributions are credited in-game, in the
-options panel.
+[lang/README.md](lang/README.md).
+
+Pull requests are welcome — fork, add your `lang/<code>.lua`, open a PR. If you
+would rather not use git, attach the file to an issue instead. Contributions are
+credited in-game, in the options panel.
 
 ## Layout
 

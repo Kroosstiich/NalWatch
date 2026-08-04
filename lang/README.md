@@ -160,22 +160,29 @@ but shows as `□□□` on an English or French client. Install a font add-on s
 
 ## 6. Send it / Envoyez-le
 
-Either way works — pick whichever suits you:
+Any of these works — pick whichever suits you:
 
-- **GitHub** — open an issue on https://github.com/Kroosstiich/NalWatch/issues and
-  attach your `.lua` file.
+- **Pull request** — the repository is public: fork
+  https://github.com/Kroosstiich/NalWatch, add your `lang/<code>.lua` and its two
+  `.toc` lines, and open a pull request. Best option if you are comfortable with
+  git — your commit carries your name, and later corrections are easy to send.
+- **GitHub issue** — open one on https://github.com/Kroosstiich/NalWatch/issues
+  and attach your `.lua` file. No git knowledge needed.
 - **Discord** — https://discord.com/invite/4BEGpmktK7, post your file there.
 
 It will be reviewed and included in the next release, with you credited in-game
 and on the project page.
 
-Please send the **file itself**, not a screenshot or pasted text — the file is
-what gets shipped, and copy-pasting text through chat is what breaks encoding.
+Whichever route you take, send the **file itself** — not a screenshot, not text
+pasted into a message. The file is what gets shipped, and copy-pasting text
+through a chat box is what destroys accented and non-latin characters.
 
-*Au choix : une issue GitHub avec le fichier en pièce jointe, ou le Discord.
-Votre fichier sera relu et intégré à la prochaine version, avec votre crédit en
-jeu et sur la page du projet. Envoyez bien **le fichier**, pas une capture
-d'écran ni du texte collé — c'est le copier-coller par chat qui casse l'encodage.*
+*Au choix : une pull request (le dépôt est public, forkez-le), une issue GitHub
+avec le fichier en pièce jointe, ou le Discord. La pull request est le plus
+pratique si vous êtes à l'aise avec git : votre commit porte votre nom et les
+corrections ultérieures sont simples à envoyer. Dans tous les cas, envoyez bien
+**le fichier**, pas une capture d'écran ni du texte collé — c'est le
+copier-coller par chat qui casse l'encodage.*
 
 ---
 
