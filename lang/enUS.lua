@@ -39,11 +39,6 @@ ns.locales.enUS = {
         ACH_ALL_DONE   = "all completed",
         ACH_REMAINING  = "%d to do",
 
-        -- In-game name of the currency the addon tracks. Copy it exactly
-        -- as it appears in your client — this is what lets the panel stay
-        -- readable when the addon language differs from the game language.
-        CURRENCY_NAME  = "Field Accolade",
-
         -- ---- panel values ----
         NONE           = "none",
         NONE_ACTIVE    = "none active",

@@ -65,10 +65,6 @@ Seltene = "Rares",     -- ❌ never rename the key
 
 ### Keys that need care
 
-- **`CURRENCY_NAME`** — the in-game name of the currency NalWatch tracks
-  (`Field Accolade` in English). Copy it **exactly** as your client displays it,
-  including capitalisation. This key is what keeps the panel readable when the
-  addon language differs from the game language.
 - **`UNIT_DAY` / `UNIT_HOUR`** — glued straight after a number (`2d 23h`).
   Keep them to one or two characters.
 - **`ACH_REMAINING`** — contains `%d`, replaced by the number of achievements
@@ -76,6 +72,13 @@ Seltene = "Rares",     -- ❌ never rename the key
 - **`WELCOME_CHANGELOG`** — the "what's new" text of the current version. It
   changes with every release. A translation still describing the previous version
   is harmless, so translate it when you get to it — never leave it out.
+
+### What you will *not* find here
+
+Zone names, currency names, quest, rare and achievement names are **not** in this
+file and never will be. NalWatch reads them from the game, which already returns
+them in your client's language — so they are always right, and they follow
+Blizzard if something gets renamed. Nothing for you to do.
 
 ## 3b. Optional: translate the commands / Traduire les commandes
 

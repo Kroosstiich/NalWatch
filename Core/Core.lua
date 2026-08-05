@@ -6,9 +6,10 @@ local addonName, ns = ...
 -- =========================================================================
 ns.DATA = {
     continentMapID = 2405,   -- carte parent, ou s'affiche le portail rotatif
-    currencyID     = 3405,   -- Decoration de terrain
-    -- Le libelle de la monnaie est une chaine traduisible : cle CURRENCY_NAME
-    -- dans lang\<code>.lua. Un traducteur n'a pas a ouvrir ce fichier.
+    -- L'ID suffit : le nom affiche vient de C_CurrencyInfo.GetCurrencyInfo,
+    -- deja traduit dans la langue du client. Rien a traduire a la main, et
+    -- un renommage cote Blizzard est suivi tout seul.
+    currencyID     = 3405,   -- "Decoration de terrain" / "Field Accolade"
     zones = {
         -- `name` n'est qu'un REPLI : le nom reellement utilise vient de
         -- l'API (voir ns:ZoneName plus bas), qui le renvoie deja dans la

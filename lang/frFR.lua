@@ -34,8 +34,6 @@ ns.locales.frFR = {
         ACH_ALL_DONE   = "tous terminés",
         ACH_REMAINING  = "%d à faire",
 
-        CURRENCY_NAME  = "Décoration de terrain",
-
         -- ---- valeurs du panneau ----
         NONE           = "aucune",
         NONE_ACTIVE    = "aucune en cours",

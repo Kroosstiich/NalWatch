@@ -222,12 +222,13 @@ local function buildEntries()
     local canToggle = c and not c.accountWide
     local expanded = NalWatchDB and NalWatchDB.currencyExpanded
     local indicator = canToggle and clr(C.muted, expanded and "[-]" or "[+]") or nil
-    -- Nom de la monnaie : la traduction d'abord (elle suit la langue de
-    -- l'addon, pas celle du client), puis le nom renvoye par l'API, puis le
-    -- libelle generique.
-    -- rawget et pas L.CURRENCY_NAME : le metatable de ns.L renvoie le nom de
-    -- la cle sur un manque, donc un `or` classique ne se replierait jamais.
-    local curName = rawget(L, "CURRENCY_NAME") or (c and c.name) or L.CURRENCY
+    -- Nom de la monnaie : celui de l'API, jamais une traduction.
+    -- C'est un nom propre du jeu, que le joueur lit deja dans son onglet
+    -- monnaie ; et dans ce panneau il cotoie des noms de quetes, de rares et
+    -- de hauts faits qui viennent tous de l'API, donc tous dans la langue du
+    -- client. Le traduire en ferait la seule exception au milieu des autres,
+    -- et un renommage cote Blizzard rendrait la traduction fausse.
+    local curName = (c and c.name) or L.CURRENCY
     head((c and c.icon) or ICON.coin, curName,
         canToggle and function()
             NalWatchDB.currencyExpanded = not NalWatchDB.currencyExpanded
