@@ -47,6 +47,11 @@ lang/      translations (one file per language) + translator guide
 Libs/      bundled third-party libraries
 ```
 
+## Development
+
+NalWatch's Lua code is written with AI assistance (Claude Opus 5, by Anthropic).
+Every change is reviewed and tested in game by the author before it is released.
+
 ## License
 
 NalWatch is released under the **GNU General Public License v3.0** — see
