@@ -3,7 +3,7 @@
 ## Notes: Tracks the rotating Void worlds (Naigtal/Val): expeditions, rares, currency, achievements.
 ## Notes-frFR: Suivi des mondes Void rotatifs (Naigtal/Val) : expeditions, rares, monnaie, hauts faits.
 ## Author: Kroosstii
-## Version: 1.2.0
+## Version: 1.2.1
 ## IconTexture: Interface\Icons\Spell_Arcane_Arcane04
 ## SavedVariables: NalWatchDB
 

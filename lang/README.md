@@ -165,6 +165,11 @@ but shows as `□□□` on an English or French client. Install a font add-on s
 
 Any of these works — pick whichever suits you:
 
+- **CurseForge localization page** — translate directly in your browser, phrase
+  by phrase, no file to edit at all:
+  https://legacy.curseforge.com/wow/addons/nalwatch/localization
+  **Use the website, not the CurseForge desktop app** — the app does not offer
+  this page. Your translation is collected there and shipped in a later release.
 - **Pull request** — the repository is public: fork
   https://github.com/Kroosstiich/NalWatch, add your `lang/<code>.lua` and its two
   `.toc` lines, and open a pull request. Best option if you are comfortable with
@@ -172,6 +177,10 @@ Any of these works — pick whichever suits you:
 - **GitHub issue** — open one on https://github.com/Kroosstiich/NalWatch/issues
   and attach your `.lua` file. No git knowledge needed.
 - **Discord** — https://discord.com/invite/4BEGpmktK7, post your file there.
+
+Steps 1 to 4 above describe the file route. If you use the CurseForge page
+instead, you can skip them — but do read **section 3**, the rules about `%d`,
+colour codes and line breaks apply there just the same.
 
 It will be reviewed and included in the next release, with you credited in-game
 and on the project page.
